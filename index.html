@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="AI Project Planner membantu menyusun rencana proyek lengkap dengan tujuan, kebutuhan, tahapan, tugas, dan estimasi waktu.">
+  <title>AI Project Planner — Rencana Proyek yang Siap Dieksekusi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- Ikon SVG (sprite) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol>
+    <symbol id="i-form" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M12 12v6M9 15h6"/></symbol>
+    <symbol id="i-result" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-6M3 20h18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-tasks" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5c2 .8 3 2.6 3 5.5"/></symbol>
+    <symbol id="i-skill" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h8V4"/><path d="M8 14h8v6H8z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9 16H3l9-16z"/><path d="M12 9v4M12 16h.01"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+    <symbol id="i-edu" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><path d="M9 13h.01M15 13h.01"/><path d="M9 17h6"/></symbol>
+    <symbol id="i-general" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar aplikasi">
+      <a class="brand" href="#dashboard">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg></span>
+        <span class="brand-text">
+          <strong>AI Project Planner</strong>
+          <span>Rencana proyek berbasis AI</span>
+        </span>
+      </a>
+
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <p class="side-label">Workspace</p>
+        <a href="#dashboard" class="nav-link" data-nav="dashboard" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#planner" class="nav-link" data-nav="planner">
+          <svg class="icon" aria-hidden="true"><use href="#i-form"></use></svg>
+          <span>Buat Rencana</span>
+        </a>
+        <a href="#hasil" class="nav-link" data-nav="hasil">
+          <svg class="icon" aria-hidden="true"><use href="#i-result"></use></svg>
+          <span>Hasil</span>
+        </a>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="side-note">
+          <span class="side-note-icon"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span>
+          <div>
+            <strong>Mode simulasi</strong>
+            <p>Rencana dibuat dari template lokal, tanpa API AI.</p>
+          </div>
+        </div>
+        <p class="side-version">v1.0 · Frontend only</p>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" data-close-sidebar hidden></div>
+
+    <!-- Area utama -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+        <div class="topbar-heading">
+          <span class="topbar-eyebrow">Workspace</span>
+          <strong id="topbar-title">Dashboard</strong>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Mode simulasi</span>
+          <span class="avatar" title="Pengguna demo">AP</span>
+        </div>
+      </header>
+
+      <main class="app-main" id="main">
+        <!-- Dashboard -->
+        <section class="section" id="dashboard" data-section aria-labelledby="dashboard-title">
+          <div class="hero">
+            <div class="hero-content">
+              <span class="hero-badge">
+                <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>
+                Perencanaan proyek berbasis AI
+              </span>
+              <h1 id="dashboard-title">Ubah ide menjadi <span class="grad-text">rencana proyek</span> yang siap dieksekusi.</h1>
+              <p>Pilih kategori, tuliskan ide Anda, dan dapatkan tujuan, kebutuhan, tahapan, tugas, serta estimasi waktu dalam satu halaman.</p>
+              <div class="hero-actions">
+                <a href="#planner" class="btn btn-light">
+                  Buat Rencana Baru
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+                <button type="button" class="btn btn-ghost-light" id="example-btn">
+                  <svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>
+                  Lihat Contoh
+                </button>
+              </div>
+              <ul class="hero-points">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>5 kategori proyek</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Estimasi otomatis</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Riwayat tersimpan lokal</li>
+              </ul>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="mini-plan">
+                <div class="mini-plan-top">
+                  <span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span>
+                  <span class="mini-tag">AI Plan</span>
+                </div>
+                <div class="mini-title">Rencana Proyek</div>
+                <div class="mini-sub">6 tahapan · 12 tugas</div>
+                <div class="mini-bar"><span></span></div>
+                <div class="mini-rows">
+                  <div class="mini-row"><span class="mini-check"></span><div><b>Discovery</b><i></i></div><em>Selesai</em></div>
+                  <div class="mini-row"><span class="mini-check"></span><div><b>Desain arsitektur</b><i></i></div><em>Selesai</em></div>
+                  <div class="mini-row"><span class="mini-check"></span><div><b>Implementasi</b><i></i></div><em>Proses</em></div>
+                </div>
+              </div>
+              <span class="float-chip float-chip-1"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg>Rencana dalam 1 menit</span>
+              <span class="float-chip float-chip-2"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>5 kategori siap pakai</span>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Ringkasan</p>
+              <h2>Statistik perencanaan</h2>
+            </div>
+            <span class="muted-text small">Diperbarui otomatis dari riwayat lokal</span>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card stat-indigo">
+              <div class="stat-top">
+                <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg></span>
+                <span class="stat-trend">lokal</span>
+              </div>
+              <p class="stat-value" id="stat-total">0</p>
+              <p class="stat-label">Total rencana</p>
+            </article>
+            <article class="stat-card stat-violet">
+              <div class="stat-top">
+                <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+                <span class="stat-trend">kategori</span>
+              </div>
+              <p class="stat-value" id="stat-category">—</p>
+              <p class="stat-label">Paling sering dipakai</p>
+            </article>
+            <article class="stat-card stat-sky">
+              <div class="stat-top">
+                <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+                <span class="stat-trend">rata-rata</span>
+              </div>
+              <p class="stat-value" id="stat-duration">—</p>
+              <p class="stat-label">Durasi proyek</p>
+            </article>
+            <article class="stat-card stat-emerald">
+              <div class="stat-top">
+                <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-tasks"></use></svg></span>
+                <span class="stat-trend">estimasi</span>
+              </div>
+              <p class="stat-value" id="stat-tasks">0</p>
+              <p class="stat-label">Total tugas tersusun</p>
+            </article>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Mulai cepat</p>
+              <h2>Pilih kategori proyek</h2>
+            </div>
+            <span class="muted-text small">Kategori akan otomatis terisi di form</span>
+          </div>
+
+          <div class="category-grid">
+            <button type="button" class="category-card" data-category="iot" data-cat="iot">
+              <span class="cat-icon"><svg class="icon" aria-hidden="true"><use href="#i-chip"></use></svg></span>
+              <span class="cat-name">IoT</span>
+              <span class="cat-desc">Perangkat terhubung &amp; sensor</span>
+              <svg class="cat-arrow icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+            <button type="button" class="category-card" data-category="pendidikan" data-cat="pendidikan">
+              <span class="cat-icon"><svg class="icon" aria-hidden="true"><use href="#i-edu"></use></svg></span>
+              <span class="cat-name">Pendidikan</span>
+              <span class="cat-desc">Kurikulum &amp; media ajar</span>
+              <svg class="cat-arrow icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+            <button type="button" class="category-card" data-category="web" data-cat="web">
+              <span class="cat-icon"><svg class="icon" aria-hidden="true"><use href="#i-web"></use></svg></span>
+              <span class="cat-name">Web Development</span>
+              <span class="cat-desc">Produk web end-to-end</span>
+              <svg class="cat-arrow icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+            <button type="button" class="category-card" data-category="ai" data-cat="ai">
+              <span class="cat-icon"><svg class="icon" aria-hidden="true"><use href="#i-ai"></use></svg></span>
+              <span class="cat-name">AI</span>
+              <span class="cat-desc">Model &amp; pipeline machine learning</span>
+              <svg class="cat-arrow icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+            <button type="button" class="category-card" data-category="umum" data-cat="umum">
+              <span class="cat-icon"><svg class="icon" aria-hidden="true"><use href="#i-general"></use></svg></span>
+              <span class="cat-name">Umum</span>
+              <span class="cat-desc">Proyek lintas bidang</span>
+              <svg class="cat-arrow icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+          </div>
+
+          <div class="panel recent-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Rencana terbaru</h3>
+                <p>Buka kembali atau kelola rencana yang tersimpan di browser ini.</p>
+              </div>
+              <span class="badge badge-soft" id="recent-count">0 rencana</span>
+            </div>
+            <div class="recent-list" id="recent-list" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- Planner -->
+        <section class="section" id="planner" data-section aria-labelledby="planner-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Planner</p>
+              <h2 id="planner-title">Susun rencana proyek</h2>
+            </div>
+            <span class="badge badge-soft">
+              <svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg>
+              Data simulasi
+            </span>
+          </div>
+
+          <div class="planner-grid">
+            <form class="card form-card" id="plan-form" novalidate>
+              <div class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-form"></use></svg></span>
+                <div>
+                  <h3>Detail proyek</h3>
+                  <p>Isi informasi dasar agar rencana lebih relevan.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="project-name">Nama proyek <span class="req">*</span></label>
+                <input type="text" id="project-name" name="projectName" maxlength="80" autocomplete="off" placeholder="Contoh: Sistem Monitoring Kualitas Udara" aria-describedby="name-error">
+                <p class="field-error" id="name-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label for="project-category">Kategori <span class="req">*</span></label>
+                <div class="select-wrap">
+                  <select id="project-category" name="projectCategory" aria-describedby="category-error">
+                    <option value="" selected>Pilih kategori proyek</option>
+                  </select>
+                  <svg class="icon select-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                </div>
+                <p class="field-error" id="category-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="project-description">Deskripsi proyek <span class="req">*</span></label>
+                  <span class="counter" id="desc-counter">0/600</span>
+                </div>
+                <textarea id="project-description" name="projectDescription" rows="5" maxlength="600" placeholder="Jelaskan tujuan, target pengguna, dan hasil yang diharapkan..." aria-describedby="desc-hint desc-error"></textarea>
+                <p class="field-hint" id="desc-hint">Minimal 20 karakter agar rencana yang dihasilkan lebih terarah.</p>
+                <p class="field-error" id="desc-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label for="project-duration">Durasi proyek</label>
+                <div class="select-wrap">
+                  <select id="project-duration" name="projectDuration" aria-describedby="duration-error"></select>
+                  <svg class="icon select-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                </div>
+                <p class="field-error" id="duration-error" role="alert"></p>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="generate-btn">
+                  <svg class="icon btn-icon" aria-hidden="true"><use href="#i-spark"></use></svg>
+                  <span id="generate-label">Generate Project Plan</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="reset-btn">Reset</button>
+              </div>
+              <p class="form-note">
+                <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                Data disimpan hanya di browser Anda.
+              </p>
+            </form>
+
+            <div class="result-column">
+              <div class="card result-card" id="hasil" data-section aria-label="Hasil rencana proyek">
+                <div id="result-body">
+                  <div class="empty-state">
+                    <div class="empty-illustration">
+                      <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>
+                    </div>
+                    <h3>Rencana Anda akan muncul di sini</h3>
+                    <p>Isi detail proyek di samping, lalu klik <strong>Generate Project Plan</strong> untuk melihat hasil lengkap.</p>
+                    <ol class="empty-steps">
+                      <li><span>1</span>Tulis nama dan deskripsi proyek</li>
+                      <li><span>2</span>Pilih kategori serta durasi</li>
+                      <li><span>3</span>Tinjau tujuan, tahapan, tugas, dan estimasi</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <p>AI Project Planner · Prototipe frontend dengan data simulasi.</p>
+          <p>HTML · CSS · Vanilla JS</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript-note">Aplikasi ini membutuhkan JavaScript untuk menyusun rencana proyek.</div>
+  </noscript>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
